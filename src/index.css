@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen text-white;
+    background-image: url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    filter: blur(0px);
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(139, 0, 139, 0.9), rgba(255, 20, 147, 0.9), rgba(220, 20, 60, 0.9));
+    z-index: -1;
+  }
+}
+
+@layer components {
+  .glow-text {
+    @apply text-white font-black;
+    text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(255, 20, 147, 0.6);
+  }
+  
+  .neon-border {
+    @apply border-2 border-hot-pink shadow-lg shadow-hot-pink/50;
+  }
+  
+  .cta-button {
+    @apply bg-gradient-to-r from-hot-pink to-neon-purple text-white font-bold py-4 px-8 rounded-full text-lg hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-hot-pink/50 animate-pulse-glow flex items-center justify-center space-x-2;
+  }
+  
+  @media (max-width: 768px) {
+    .cta-button {
+      @apply py-3 px-6 text-base;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .cta-button {
+      @apply py-2 px-4 text-sm;
+    }
+  }
+}
